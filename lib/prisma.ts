@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, Prisma } from '@prisma/client'
 
 declare global {
   // eslint-disable-next-line no-var
@@ -6,8 +6,8 @@ declare global {
 }
 
 // Optional: reduce connection usage in serverless (pgBouncer friendly)
-const prismaOptions = {
-  log: process.env.DEBUG_DB ? (['query', 'info', 'warn', 'error'] as const) : ['error'] as const
+const prismaOptions: Prisma.PrismaClientOptions = {
+  log: (process.env.DEBUG_DB ? ['query', 'info', 'warn', 'error'] : ['error']) as Prisma.LogLevel[]
 }
 
 export const prisma = global.prisma || new PrismaClient(prismaOptions)
